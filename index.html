@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Sortify — Premium Waste Intelligence SaaS. Upload an image and instantly classify waste for real-time sustainability tracking."/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';"/>
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+  <title>Sortify — Waste Intelligence SaaS Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./css/style.css?v=4.2"/>
+</head>
+<body>
+
+<!-- Ambient decorative gradients (pulsing pure visual luxury) -->
+<div class="page-bg" aria-hidden="true">
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+</div>
+
+<!-- Premium SaaS Navigation -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a class="logo" href="#" aria-label="Sortify home">
+      <span class="logo-icon-slot" id="logo-icon-container"></span>
+      <span class="logo-wordmark">
+        <span class="logo-sort">Sort</span><span class="logo-ify">ify</span>
+      </span>
+    </a>
+    
+    <div class="nav-menu">
+      <button class="nav-tab active" id="tab-classifier" data-view="classifier">
+        <span class="nav-tab-icon" id="nav-icon-classifier"></span>
+        Scan Center
+      </button>
+      <button class="nav-tab" id="tab-dashboard" data-view="dashboard">
+        <span class="nav-tab-icon" id="nav-icon-dashboard"></span>
+        Model Insights Hub
+      </button>
+    </div>
+
+    <div class="nav-actions">
+    </div>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<div class="content-container">
+  
+  <!-- VIEW 1: CLASSIFIER -->
+  <main class="main active" id="view-classifier">
+    
+    <section class="left-panel reveal" aria-label="About Sortify">
+      <div class="badge-new-feature"><span id="badge-icon-spark"></span>Sortify Edge v4.2</div>
+      
+      <h1 class="main-title">
+        Automate your<br>
+        waste <span class="accent">compliance</span>
+      </h1>
+
+      <p class="main-desc">
+        Empower your organization with instant waste sorting audits. Scan materials in real-time, log metrics, and generate detailed environmental footprint reports.
+      </p>
+
+      <!-- Grid counters -->
+      <div class="stats-grid" aria-label="Key facts">
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-num">97.98%</div>
+          <div class="stat-lbl">Training Accuracy</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-num">86.55%</div>
+          <div class="stat-lbl">Validation Accuracy</div>
+        </div>
+
+      </div>
+
+
+
+    </section>
+
+    <section class="right-panel reveal" aria-label="Image classifier">
+      
+      <div class="widget-header">
+        <div class="widget-title">
+          <span class="title-icon" id="title-icon-scan"></span>
+          Scan Terminal
+        </div>
+        <div class="widget-status">
+          <span class="status-indicator online"></span>
+          Active
+        </div>
+      </div>
+
+      <input
+        type="file"
+        id="upload-input"
+        accept="image/jpeg,image/png,image/webp"
+        aria-label="Choose waste image to classify"
+        style="display: none !important;"
+      />
+
+      <div class="error-box" id="error-box" role="alert" aria-live="assertive">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="error-msg"></span>
+      </div>
+
+      <!-- Upload drop zone with High-Tech Viewfinder -->
+      <div
+        class="upload-zone"
+        id="upload-zone"
+        role="button"
+        tabindex="0"
+        aria-label="Drop or click to upload a waste image"
+      >
+        <div class="viewfinder" aria-hidden="true">
+          <div class="bracket top-left"></div>
+          <div class="bracket top-right"></div>
+          <div class="bracket bottom-left"></div>
+          <div class="bracket bottom-right"></div>
+          <div class="viewfinder-grid"></div>
+        </div>
+
+        <div class="upload-pulse" aria-hidden="true"></div>
+
+        <div class="upload-content">
+          <div class="upload-icon" id="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+
+          <div class="upload-title">Analyze Material</div>
+          <div class="upload-sub">Drag and drop or click to scan in real-time</div>
+        </div>
+      </div>
+
+      <!-- Loading infer state -->
+      <div class="loading" id="loading" role="status" aria-live="polite">
+        <div class="spinner-wrapper">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="spinner-glow"></div>
+        </div>
+        <div class="loading-txt">
+          Classifying material<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+        <div class="loading-subtxt" id="loading-hardware-label">Running Edge Inference via WebGL</div>
+      </div>
+
+      <!-- Classification Result Card -->
+      <div class="result-card" id="result-card" role="region" aria-label="Classification result" aria-live="polite">
+        
+        <div class="result-header">
+          <div class="result-tag">Inference Completed</div>
+          <div class="result-timestamp" id="r-time">Just now</div>
+        </div>
+
+        <div class="preview-img-container">
+          <img class="preview-img" id="preview-img" alt="Uploaded waste item" src=""/>
+          <div class="preview-overlay"></div>
+        </div>
+
+        <div class="result-top">
+          <div class="result-icon-wrap" id="r-icon" aria-hidden="true"></div>
+          <div class="result-details">
+            <div class="result-name" id="r-name"></div>
+            <div class="result-conf-row">
+              <div class="result-conf" id="r-conf"></div>
+              <div class="result-badge" id="r-badge"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conf-bar-wrap" aria-hidden="true">
+          <div class="conf-bar" id="r-bar"></div>
+        </div>
+
+        <div class="result-tip">
+          <span class="tip-icon" id="tip-icon-slot"></span>
+          <div class="tip-text-wrap">
+            <div class="tip-title">Compliance Guide</div>
+            <span id="r-tip"></span>
+          </div>
+        </div>
+
+
+
+        <div class="result-others">
+          <div class="others-title">Alternative Probabilities</div>
+          <div id="r-others"></div>
+        </div>
+
+        <button class="result-reset" id="reset-btn" type="button">
+          New Scan
+        </button>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- VIEW 2: MODEL INSIGHTS HUB -->
+  <main class="main" id="view-dashboard">
+    <div class="dashboard-header">
+      <div class="dashboard-title-wrap">
+        <h2>Model Specs &amp; Training Curves</h2>
+        <p>Real-time deep learning analytics from waste_classifier_4.ipynb</p>
+      </div>
+
+    </div>
+
+    <!-- Model Stats Grid -->
+    <div class="dashboard-stats-grid">
+      <div class="dashboard-stat-card">
+        <div class="card-head">
+          <span class="stat-card-title">Base Architecture</span>
+          <span class="stat-card-icon" id="dash-icon-architecture"></span>
+        </div>
+        <div class="stat-card-val" style="font-size: 22px; margin-top: 12px; font-weight: 700;">5-Block CNN</div>
+        <div class="stat-card-trend trend-neutral" style="margin-top: 8px;">
+          5 Conv2D + BN + MaxPool
+        </div>
+      </div>
+
+      <div class="dashboard-stat-card">
+        <div class="card-head">
+          <span class="stat-card-title">Training Epochs</span>
+          <span class="stat-card-icon" id="dash-icon-epochs"></span>
+        </div>
+        <div class="stat-card-val">47 <span style="font-size: 14px; font-weight: 500; color: var(--muted);">/ 50</span></div>
+        <div class="stat-card-trend trend-up">
+          Early stopping triggered
+        </div>
+      </div>
+
+      <div class="dashboard-stat-card">
+        <div class="card-head">
+          <span class="stat-card-title">Model Parameters</span>
+          <span class="stat-card-icon" id="dash-icon-params"></span>
+        </div>
+        <div class="stat-card-val" style="font-size: 24px;">5.77M</div>
+        <div class="stat-card-trend trend-neutral" style="margin-top: 6px;">
+          5,770,504 trainable params
+        </div>
+      </div>
+
+      <div class="dashboard-stat-card">
+        <div class="card-head">
+          <span class="stat-card-title">Validation Accuracy</span>
+          <span class="stat-card-icon" id="dash-icon-accuracy"></span>
+        </div>
+        <div class="stat-card-val">86.55%</div>
+        <div class="stat-card-trend trend-neutral" style="color: var(--green);">
+          97.98% Training Accuracy
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts and detailed metrics -->
+    <div class="dashboard-charts-grid">
+      
+      <!-- Training curves chart card -->
+      <div class="chart-card" style="grid-column: span 2;">
+        <div class="chart-header">
+          <h3>Accuracy &amp; Loss Curves</h3>
+          <p>Training vs. Validation history over 47 epochs</p>
+        </div>
+        <div class="chart-body" style="padding-top: 12px;">
+          <div class="chart-tabs">
+            <button class="chart-tab-btn active" data-chart="accuracy">Accuracy Curve</button>
+            <button class="chart-tab-btn" data-chart="loss">Loss Curve</button>
+          </div>
+          
+          <!-- Accuracy SVG Chart -->
+          <div class="svg-chart-container" id="chart-accuracy-container">
+            <svg class="performance-svg" viewBox="0 0 600 240" style="width: 100%; height: auto;">
+              <!-- Grid lines -->
+              <line x1="50" y1="20" x2="570" y2="20" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="70" x2="570" y2="70" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="120" x2="570" y2="120" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="170" x2="570" y2="170" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="220" x2="570" y2="220" stroke="rgba(5, 150, 105, 0.15)" stroke-width="1.5"/>
+              
+              <!-- Vertical grid lines -->
+              <line x1="50" y1="20" x2="50" y2="220" stroke="rgba(5, 150, 105, 0.15)" stroke-width="1.5"/>
+              <line x1="180" y1="20" x2="180" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="310" y1="20" x2="310" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="440" y1="20" x2="440" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="570" y1="20" x2="570" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              
+              <!-- Y Axis labels -->
+              <text x="40" y="25" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">1.0</text>
+              <text x="40" y="75" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">0.8</text>
+              <text x="40" y="125" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">0.6</text>
+              <text x="40" y="175" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">0.4</text>
+              <text x="40" y="224" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">0.2</text>
+              
+              <!-- X Axis labels -->
+              <text x="50" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 1</text>
+              <text x="180" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 12</text>
+              <text x="310" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 24</text>
+              <text x="440" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 36</text>
+              <text x="570" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 47</text>
+
+              <!-- Training Accuracy path -->
+              <path class="chart-line-train" d="M50,135 L61,118 L72,106 L84,100 L95,99 L106,93 L118,90 L129,86 L140,76 L152,71 L163,70 L174,68 L186,66 L197,66 L208,65 L220,63 L231,63 L242,61 L254,60 L265,58 L276,49 L288,49 L299,45 L310,45 L322,45 L333,44 L344,42 L356,42 L367,43 L378,40 L390,39 L401,36 L412,35 L424,33 L435,33 L446,32 L457,33 L469,33 L480,30 L491,30 L503,29 L514,30 L525,29 L537,28 L548,29 L559,28 L570,27" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              
+              <!-- Testing Accuracy path -->
+              <path class="chart-line-val" d="M50,217 L61,218 L72,161 L84,114 L95,115 L106,124 L118,153 L129,125 L140,90 L152,87 L163,93 L174,90 L186,77 L197,75 L208,101 L220,70 L231,87 L242,81 L254,71 L265,84 L276,72 L288,70 L299,70 L310,68 L322,67 L333,68 L344,63 L356,69 L367,66 L378,64 L390,64 L401,60 L412,59 L424,58 L435,58 L446,59 L457,54 L469,60 L480,66 L491,68 L503,57 L514,55 L525,58 L537,57 L548,64 L559,54 L570,54" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color" style="background-color: #2563eb;"></span>Training Accuracy (Final: 97.98%)</span>
+              <span class="legend-item"><span class="legend-color" style="background-color: #10b981;"></span>Validation Accuracy (Final: 86.55%)</span>
+            </div>
+          </div>
+          
+          <!-- Loss SVG Chart (hidden by default) -->
+          <div class="svg-chart-container" id="chart-loss-container" style="display: none;">
+            <svg class="performance-svg" viewBox="0 0 600 240" style="width: 100%; height: auto;">
+              <!-- Grid lines -->
+              <line x1="50" y1="20" x2="570" y2="20" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="70" x2="570" y2="70" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="120" x2="570" y2="120" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="170" x2="570" y2="170" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1"/>
+              <line x1="50" y1="220" x2="570" y2="220" stroke="rgba(5, 150, 105, 0.15)" stroke-width="1.5"/>
+              
+              <!-- Vertical grid lines -->
+              <line x1="50" y1="20" x2="50" y2="220" stroke="rgba(5, 150, 105, 0.15)" stroke-width="1.5"/>
+              <line x1="180" y1="20" x2="180" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="310" y1="20" x2="310" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="440" y1="20" x2="440" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              <line x1="570" y1="20" x2="570" y2="220" stroke="rgba(5, 150, 105, 0.05)" stroke-width="1" stroke-dasharray="4"/>
+              
+              <!-- Y Axis labels -->
+              <text x="40" y="25" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">4.0</text>
+              <text x="40" y="75" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">3.0</text>
+              <text x="40" y="125" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">2.0</text>
+              <text x="40" y="175" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">1.0</text>
+              <text x="40" y="224" text-anchor="end" font-size="10" fill="var(--muted)" font-family="monospace">0.0</text>
+              
+              <!-- X Axis labels -->
+              <text x="50" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 1</text>
+              <text x="180" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 12</text>
+              <text x="310" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 24</text>
+              <text x="440" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 36</text>
+              <text x="570" y="236" text-anchor="middle" font-size="10" fill="var(--muted)">Ep 47</text>
+
+              <!-- Training Loss path -->
+              <path class="chart-line-train-loss" d="M50,142 L61,160 L72,168 L84,172 L95,174 L106,177 L118,180 L129,183 L140,188 L152,191 L163,192 L174,193 L186,193 L197,194 L208,195 L220,196 L231,196 L242,196 L254,198 L265,199 L276,203 L288,204 L299,206 L310,206 L322,206 L333,206 L344,208 L356,208 L367,207 L378,208 L390,209 L401,210 L412,211 L424,212 L435,212 L446,213 L457,212 L469,213 L480,214 L491,214 L503,214 L514,215 L525,215 L537,215 L548,215 L559,215 L570,215" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              
+              <!-- Testing Loss path -->
+              <path class="chart-line-val-loss" d="M50,-12 L61,55 L72,117 L84,165 L95,153 L106,154 L118,133 L129,158 L140,179 L152,178 L163,172 L174,176 L186,185 L197,186 L208,174 L220,186 L231,179 L242,183 L254,189 L265,181 L276,187 L288,187 L299,188 L310,190 L322,190 L333,189 L344,191 L356,187 L367,190 L378,192 L390,192 L401,193 L412,193 L424,194 L435,194 L446,194 L457,195 L469,189 L480,189 L491,189 L503,194 L514,195 L525,195 L537,186 L548,195 L559,195 L570,196" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color" style="background-color: #ef4444;"></span>Training Loss (Final: 0.0707)</span>
+              <span class="legend-item"><span class="legend-color" style="background-color: #f97316;"></span>Validation Loss (Final: 0.4963)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Performance Card -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Waste Category Validation Specs</h3>
+          <p>Real-world testing accuracy details per waste stream</p>
+        </div>
+        <div class="chart-body" style="padding: 0;">
+          <div class="table-container" style="box-shadow: none; border-radius: 0; background: transparent; padding: 0; margin: 0; width: 100%;">
+            <table class="dashboard-table metrics-table" style="font-size: 12px; width: 100%;">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>Test Samples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Cardboard</td>
+                  <td class="font-mono text-green" style="font-weight: 600;">95%</td>
+                  <td class="font-mono">92%</td>
+                  <td class="font-mono" style="font-weight: 600;">94%</td>
+                  <td class="font-mono" style="color: var(--muted);">151</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Trash</td>
+                  <td class="font-mono text-green">91%</td>
+                  <td class="font-mono">82%</td>
+                  <td class="font-mono">86%</td>
+                  <td class="font-mono" style="color: var(--muted);">138</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Glass</td>
+                  <td class="font-mono text-green">89%</td>
+                  <td class="font-mono">88%</td>
+                  <td class="font-mono">89%</td>
+                  <td class="font-mono" style="color: var(--muted);">162</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Biological</td>
+                  <td class="font-mono text-green">89%</td>
+                  <td class="font-mono">85%</td>
+                  <td class="font-mono">87%</td>
+                  <td class="font-mono" style="color: var(--muted);">157</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Plastic</td>
+                  <td class="font-mono text-green">88%</td>
+                  <td class="font-mono" style="color: var(--danger);">73%</td>
+                  <td class="font-mono">80%</td>
+                  <td class="font-mono" style="color: var(--muted);">154</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Battery</td>
+                  <td class="font-mono text-green">86%</td>
+                  <td class="font-mono">90%</td>
+                  <td class="font-mono">88%</td>
+                  <td class="font-mono" style="color: var(--muted);">144</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Paper</td>
+                  <td class="font-mono text-green">83%</td>
+                  <td class="font-mono">93%</td>
+                  <td class="font-mono">88%</td>
+                  <td class="font-mono" style="color: var(--muted);">150</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600; color: var(--text);">Metal</td>
+                  <td class="font-mono" style="color: var(--danger);">73%</td>
+                  <td class="font-mono">88%</td>
+                  <td class="font-mono">80%</td>
+                  <td class="font-mono" style="color: var(--muted);">134</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrix Card -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Confusion Matrix Heatmap</h3>
+          <p>Actual vs. Predicted validation categories (N=1,190)</p>
+        </div>
+        <div class="chart-body flex-center" style="padding-top: 8px;">
+          <div class="cm-wrapper">
+            <!-- X-axis Label -->
+            <div class="cm-axis-title cm-xaxis-title">Predicted Category</div>
+            
+            <div class="cm-grid-container">
+              <!-- Y-axis Label -->
+              <div class="cm-axis-title cm-yaxis-title">Actual Category</div>
+              
+              <!-- Column labels (X-axis) -->
+              <div class="cm-col-labels">
+                <div>Card</div>
+                <div>Trash</div>
+                <div>Glas</div>
+                <div>Bio</div>
+                <div>Plas</div>
+                <div>Batt</div>
+                <div>Papr</div>
+                <div>Metl</div>
+              </div>
+              
+              <!-- Matrix rows -->
+              <div class="cm-grid">
+                <!-- Row 1: Cardboard -->
+                <div class="cm-row-label">Card</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.92); color: white;" title="Actual: Cardboard, Predicted: Cardboard. Count: 139 / 151 (92.1%)">139</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.05);" title="Count: 5">5</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                
+                <!-- Row 2: Trash -->
+                <div class="cm-row-label">Trash</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.82); color: white;" title="Actual: Trash, Predicted: Trash. Count: 113 / 138 (81.9%)">113</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.08);" title="Count: 10">10</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.06);" title="Count: 6">6</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                
+                <!-- Row 3: Glass -->
+                <div class="cm-row-label">Glas</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.88); color: white;" title="Actual: Glass, Predicted: Glass. Count: 143 / 162 (88.3%)">143</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.05);" title="Count: 6">6</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-zero" title="Count: 5">5</div>
+
+                <!-- Row 4: Biological -->
+                <div class="cm-row-label">Bio</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 4">4</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.85); color: white;" title="Actual: Biological, Predicted: Biological. Count: 133 / 157 (84.7%)">133</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.08);" title="Count: 10">10</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+
+                <!-- Row 5: Plastic -->
+                <div class="cm-row-label">Plas</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 4">4</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.06);" title="Count: 8">8</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.73); color: white;" title="Actual: Plastic, Predicted: Plastic. Count: 112 / 154 (72.7%)">112</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.10);" title="Count: 12">12</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.10);" title="Count: 12">12</div>
+
+                <!-- Row 6: Battery -->
+                <div class="cm-row-label">Batt</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.90); color: white;" title="Actual: Battery, Predicted: Battery. Count: 130 / 144 (90.3%)">130</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.06);" title="Count: 8">8</div>
+
+                <!-- Row 7: Paper -->
+                <div class="cm-row-label">Papr</div>
+                <div class="cm-cell val-zero" title="Count: 4">4</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.93); color: white;" title="Actual: Paper, Predicted: Paper. Count: 140 / 150 (93.3%)">140</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+
+                <!-- Row 8: Metal -->
+                <div class="cm-row-label">Metl</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-zero" title="Count: 3">3</div>
+                <div class="cm-cell val-zero" title="Count: 4">4</div>
+                <div class="cm-cell val-zero" title="Count: 1">1</div>
+                <div class="cm-cell val-low" style="background: rgba(16, 185, 129, 0.05);" title="Count: 6">6</div>
+                <div class="cm-cell val-zero" title="Count: 2">2</div>
+                <div class="cm-cell val-zero" title="Count: 0">0</div>
+                <div class="cm-cell val-high" style="background: rgba(16, 185, 129, 0.88); color: white;" title="Actual: Metal, Predicted: Metal. Count: 118 / 134 (88.1%)">118</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Table Card: Training Progression Log -->
+    <div class="table-card" style="margin-top: 24px;">
+      <div class="table-header">
+        <h3>Training Progression &amp; Event Log</h3>
+        <p>Step-by-step history parsed from notebook training outputs</p>
+      </div>
+      <div class="table-container">
+        <table class="dashboard-table timeline-table">
+          <thead>
+            <tr>
+              <th>Epoch</th>
+              <th>Learning Rate</th>
+              <th>Loss (Train / Test)</th>
+              <th>Accuracy (Train / Test)</th>
+              <th>Status / Events</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono">Epoch 47</td>
+              <td class="font-mono" style="color: var(--muted);">3.125e-5</td>
+              <td class="font-mono">0.0901 / 0.4881</td>
+              <td class="font-mono" style="font-weight: 600; color: var(--green);">97.20% / 86.55%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">✅ Early Stopping Triggered</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 46</td>
+              <td class="font-mono" style="color: var(--muted);">3.125e-5</td>
+              <td class="font-mono">0.0945 / 0.5015</td>
+              <td class="font-mono">97.01% / 86.39%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">⚙ Scheduler Step (LR drop)</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 42</td>
+              <td class="font-mono" style="color: var(--muted);">6.250e-5</td>
+              <td class="font-mono">0.1130 / 0.5082</td>
+              <td class="font-mono">96.05% / 85.97%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">⚙ Scheduler Step (LR drop)</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 32</td>
+              <td class="font-mono" style="color: var(--muted);">1.250e-4</td>
+              <td class="font-mono">0.1919 / 0.5387</td>
+              <td class="font-mono">93.80% / 83.87%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">⚙ Scheduler Step (LR drop)</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 21</td>
+              <td class="font-mono" style="color: var(--muted);">2.500e-4</td>
+              <td class="font-mono">0.3411 / 0.6618</td>
+              <td class="font-mono">88.33% / 79.33%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">⚙ Scheduler Step (LR drop)</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 9</td>
+              <td class="font-mono" style="color: var(--muted);">5.000e-4</td>
+              <td class="font-mono">0.6376 / 0.8275</td>
+              <td class="font-mono">77.68% / 72.10%</td>
+              <td><span class="log-badge badge-recycled" style="background: var(--green-soft); color: var(--green); border-color: var(--green-mid);">⚙ Scheduler Step (LR drop)</span></td>
+            </tr>
+            <tr>
+              <td class="font-mono">Epoch 1</td>
+              <td class="font-mono" style="color: var(--muted);">1.000e-3</td>
+              <td class="font-mono">1.5605 / 4.6375</td>
+              <td class="font-mono">54.03% / 21.26%</td>
+              <td><span class="log-badge badge-composted" style="background: rgba(16, 185, 129, 0.05); color: var(--sub); border-color: var(--border);">🚀 Training Initialized</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+
+<!-- SaaS Toast Notifications -->
+<div class="toast-container" id="toast-container"></div>
+
+<footer role="contentinfo">
+  <span>Sortify Platform © 2026. Made with Precision.</span>
+</footer>
+
+<!-- TensorFlow.js must load before model.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
+<script src="./js/icons.js?v=4.2"></script>
+<script src="./js/config.js?v=4.2"></script>
+<script src="./js/security.js?v=4.2"></script>
+<script src="./js/model.js?v=4.2"></script>
+<script src="./js/ui.js?v=4.2"></script>
+<script src="./js/app.js?v=4.2"></script>
+
+</body>
+</html>
